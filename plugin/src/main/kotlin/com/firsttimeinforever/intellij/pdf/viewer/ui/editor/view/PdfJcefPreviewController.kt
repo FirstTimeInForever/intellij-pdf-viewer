@@ -70,6 +70,9 @@ class PdfJcefPreviewController(val project: Project, val virtualFile: VirtualFil
   var viewProperties = ViewProperties()
     private set
 
+  var documentColorsInvertedOverride: Boolean? = null
+    private set
+
   /**
    * Is null if current document does not have bookmarks.
    */
@@ -203,7 +206,7 @@ class PdfJcefPreviewController(val project: Project, val virtualFile: VirtualFil
   ): ViewTheme {
     val colorInvertIntensity = PdfViewerSettings.instance.run {
       when {
-        invertDocumentColors -> documentColorsInvertIntensity
+        isDocumentColorsInverted() -> documentColorsInvertIntensity
         else -> 0
       }
     }
@@ -223,6 +226,18 @@ class PdfJcefPreviewController(val project: Project, val virtualFile: VirtualFil
         colorInvertIntensity
       )
     }
+  }
+
+  fun isDocumentColorsInverted() = documentColorsInvertedOverride ?: PdfViewerSettings.instance.invertDocumentColors
+
+  fun setDocumentColorsInverted(inverted: Boolean) {
+    documentColorsInvertedOverride = if (inverted == PdfViewerSettings.instance.invertDocumentColors) null else inverted
+    updateViewTheme(collectThemeColors())
+  }
+
+  fun setDocumentColorsInvertedOverride(inverted: Boolean?) {
+    documentColorsInvertedOverride = inverted
+    updateViewTheme(collectThemeColors())
   }
 
   override fun globalSchemeChange(scheme: EditorColorsScheme?) {
