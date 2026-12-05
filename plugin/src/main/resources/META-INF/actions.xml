@@ -17,7 +17,8 @@
             class="com.firsttimeinforever.intellij.pdf.viewer.actions.view.PdfToggleScrollDirectionAction"
             icon="AllIcons.Actions.SplitVertically"/>
     <action id="pdf.viewer.ToggleInvertDocumentColorsAction"
-            class="com.firsttimeinforever.intellij.pdf.viewer.actions.view.PdfToggleInvertDocumentColorsAction"/>
+            class="com.firsttimeinforever.intellij.pdf.viewer.actions.view.PdfToggleInvertDocumentColorsAction"
+            icon="AllIcons.MeetNewUi.DarkTheme"/>
 
     <!--Sidebar view mode actions-->
     <action id="pdf.viewer.HideSidebarAction"
@@ -198,6 +199,8 @@
 
     <group id="pdf.viewer.RightToolbarActionGroup">
       <reference ref="pdf.viewer.ShowDocumentInfoAction"/>
+      <separator/>
+      <reference ref="pdf.viewer.ToggleInvertDocumentColorsAction"/>
       <separator/>
       <reference ref="pdf.viewer.ReloadViewAction"/>
     </group>

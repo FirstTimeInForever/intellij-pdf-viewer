@@ -68,7 +68,8 @@ object ThemeUtils {
     //language=CSS
     css.addOrReplaceRule(
       selectorText = ".page, .thumbnailImage",
-      body = "filter: invert(${viewTheme.colorInvertIntensity}%);"
+      body = "filter: ${"invert(${viewTheme.colorInvertIntensity}%)${
+          if (viewTheme.colorInvertIntensity > 50) " hue-rotate(180deg)" else ""}"};",
     )
   }
 
