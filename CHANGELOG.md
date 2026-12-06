@@ -1,6 +1,11 @@
 # Intellij PDF Viewer Plugin Changelog
 
 ## Unreleased
+
+## 0.18.8
+
+- Improve document color inversion by rotating hue back in dark mode, by @endorh
+- Add editor toolbar button to invert colors for one document, by @endorh
 - Replace deprecated internal api usages related to inverse and forward search
 - Remove support for TeXiFy versions 1.1.0 or lower for forward search
 
