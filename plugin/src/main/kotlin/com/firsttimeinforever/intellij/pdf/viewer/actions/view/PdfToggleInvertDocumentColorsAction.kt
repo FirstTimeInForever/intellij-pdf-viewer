@@ -1,5 +1,6 @@
 package com.firsttimeinforever.intellij.pdf.viewer.actions.view
 
+import com.firsttimeinforever.intellij.pdf.viewer.actions.PdfAction
 import com.firsttimeinforever.intellij.pdf.viewer.actions.PdfToggleAction
 import com.firsttimeinforever.intellij.pdf.viewer.actions.ViewModeAwareness
 import com.firsttimeinforever.intellij.pdf.viewer.settings.PdfViewerSettings
@@ -8,11 +9,11 @@ import com.intellij.openapi.project.DumbAware
 
 class PdfToggleInvertDocumentColorsAction : PdfToggleAction(ViewModeAwareness.BOTH), DumbAware {
 
-  override fun isSelected(event: AnActionEvent) = PdfViewerSettings.instance.invertDocumentColors
+  override fun isSelected(event: AnActionEvent) =
+    PdfAction.findController(event)?.isDocumentColorsInverted() ?: PdfViewerSettings.instance.invertDocumentColors
 
   override fun setSelected(event: AnActionEvent, state: Boolean) {
-    PdfViewerSettings.instance.invertDocumentColors = state
-    PdfViewerSettings.instance.notifyListeners()
+    PdfAction.findController(event)?.setDocumentColorsInverted(state)
   }
 
   override fun update(event: AnActionEvent) {

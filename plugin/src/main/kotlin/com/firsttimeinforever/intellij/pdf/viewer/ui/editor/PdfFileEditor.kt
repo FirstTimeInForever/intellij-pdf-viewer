@@ -10,6 +10,8 @@ import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.diagnostic.logger
 import com.intellij.openapi.fileEditor.FileEditorManagerEvent
 import com.intellij.openapi.fileEditor.FileEditorManagerListener
+import com.intellij.openapi.fileEditor.FileEditorState
+import com.intellij.openapi.fileEditor.FileEditorStateLevel
 import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.Disposer
@@ -74,6 +76,14 @@ class PdfFileEditor(project: Project, private val virtualFile: VirtualFile) : Fi
   }
 
   override fun getName(): String = NAME
+
+  override fun getState(level: FileEditorStateLevel): FileEditorState =
+    PdfFileEditorState(viewComponent.controller?.documentColorsInvertedOverride)
+
+  override fun setState(state: FileEditorState) {
+    val editorState = state as? PdfFileEditorState ?: return
+    viewComponent.controller?.setDocumentColorsInvertedOverride(editorState.documentColorsInverted)
+  }
 
   override fun getFile(): VirtualFile = virtualFile
 
