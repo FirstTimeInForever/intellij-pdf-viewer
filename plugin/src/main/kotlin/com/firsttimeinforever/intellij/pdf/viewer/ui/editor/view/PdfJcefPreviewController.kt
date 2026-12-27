@@ -357,14 +357,15 @@ class PdfJcefPreviewController(val project: Project, val virtualFile: VirtualFil
 
     private fun buildUrlWithState(base: String, state: ViewState): String {
       val positionBase = with(state) {
-        val zoom = when (zoom.mode) {
-          ZoomMode.CUSTOM -> "${zoom.value},${zoom.leftOffset},${zoom.topOffset}"
+        val scale = when (zoom.mode) {
+          ZoomMode.CUSTOM -> zoom.value.toString()
           ZoomMode.PAGE_FIT -> "page-fit"
-          ZoomMode.PAGE_WIDTH -> "page-height"
+          ZoomMode.PAGE_WIDTH -> "page-width"
           ZoomMode.PAGE_HEIGHT -> "page-height"
           ZoomMode.AUTO -> "auto"
         }
-        "$base#page=$page&zoom=$zoom&${createPageModeParameter(state.sidebarViewMode)}"
+        val position = if (page > 0) ",${zoom.leftOffset},${zoom.topOffset}" else ""
+        "$base#page=$page&zoom=$scale$position&${createPageModeParameter(state.sidebarViewMode)}"
       }
       return positionBase
       // return when {
