@@ -206,7 +206,7 @@ class Application(private val viewer: ViewerAdapter) {
 
   private fun collectViewState(): ViewState {
     return ViewState(
-      viewer.currentPageNumber,
+      viewer.viewerApp.pdfViewer._location.pageNumber,
       viewer.zoomState,
       sidebarController.currentViewMode,
       viewer.pageSpreadState,
