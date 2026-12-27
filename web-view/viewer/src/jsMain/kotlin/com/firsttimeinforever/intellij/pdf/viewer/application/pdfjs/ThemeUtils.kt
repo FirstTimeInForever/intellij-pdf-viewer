@@ -65,11 +65,16 @@ object ThemeUtils {
 
     val css = window.document.styleSheets[0] as CSSStyleSheet
 
+    val intensity = viewTheme.colorInvertIntensity
+    val filter = when {
+      intensity <= 0 -> "none"
+      intensity > 50 -> "invert($intensity%) hue-rotate(180deg)"
+      else -> "invert($intensity%)"
+    }
     //language=CSS
     css.addOrReplaceRule(
       selectorText = ".page, .thumbnailImage",
-      body = "filter: ${"invert(${viewTheme.colorInvertIntensity}%)${
-          if (viewTheme.colorInvertIntensity > 50) " hue-rotate(180deg)" else ""}"};",
+      body = "filter: $filter;",
     )
   }
 
